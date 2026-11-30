@@ -44,7 +44,7 @@ You will do it in three phases.
 
 ## What you will do
 
-**Next exercise:** after completing this lab, [extend your schema MCP to create Copilot Studio agents](copilot-studio-authoring-mcp.md). That experimental sandbox lab adds agent instructions, an inline skill, validation, and an advanced workflow-backed tool.
+**Next exercises:** follow the [Dynamics CE Delivery MCP masterclass](dynamics-ce-delivery-mcp-masterclass.md) to extend this server into a complete delivery toolbelt, with a core coffee-roaster app and advanced modules covering DevBridge capabilities. For a focused agent-authoring path, [extend your schema MCP to create Copilot Studio agents](copilot-studio-authoring-mcp.md). That experimental sandbox lab adds agent instructions, an inline skill, validation, and an advanced workflow-backed tool.
 
 ### Scope for this exercise
 

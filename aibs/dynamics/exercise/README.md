@@ -16,6 +16,7 @@ Choose an exercise below. For ERP, read the setup page before the workshop page.
 | **RFP track - in the workshop** | [rfp-exercise.md](rfp-exercise.md) | Turn a raw multi-file RFP into a structured, traceable, export-ready response, entirely in Microsoft Scout Co-create with the RFP processing skill. |
 | **Contact Centre track** | [contact-center-business-skills.md](contact-center-business-skills.md) | Step-by-step guide, prompts, and reusable Business Skill templates for Copilot Studio with Dynamics 365 Contact Centre scenarios. |
 | **CE tool building** | [Create Dataverse Schema MCP](Create%20Dataverse%20Schema%20MCP.md) | Build a custom MCP for Dataverse schema and form authoring. |
+| **CE tool building - masterclass** | [Dynamics CE Delivery MCP](dynamics-ce-delivery-mcp-masterclass.md) | Extend the Schema MCP into a delivery toolbelt: a core coffee-roaster app, then advanced modules covering every DevBridge capability family. Separate prerequisites and verification for each module. |
 | **Copilot Studio tool building** | [Build an agent-authoring MCP](copilot-studio-authoring-mcp.md) | Extend the schema MCP to create and revise an agent with an inline skill. Includes an advanced workflow-backed tool section. Experimental sandbox lab. |
 
 ## Track
