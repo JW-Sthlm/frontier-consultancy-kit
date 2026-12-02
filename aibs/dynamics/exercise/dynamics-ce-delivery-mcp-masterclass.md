@@ -1,8 +1,8 @@
 # AIBS Frontier Consultancy - Dynamics CE Delivery MCP
 
-**Take the server you built in [Create Dataverse Schema MCP](Create%20Dataverse%20Schema%20MCP.md) from schema authoring to an end-to-end Dynamics 365 delivery toolbelt. Build a working coffee-roaster app first. Then extend your own MCP through advanced modules covering the capabilities of the DevBridge MCP.**
+**Take the server you built in [Create Dataverse Schema MCP](Create%20Dataverse%20Schema%20MCP.md) from schema authoring to an end-to-end Dynamics 365 delivery toolbelt. Build a working coffee-roaster app first. Then implement the complete tool catalogue below in your own MCP: model, UI, plugins, APIs, automation, agents, journeys, and diagnostics.**
 
-This is a **build-the-tool masterclass**, not an installation guide for DevBridge. You extend your participant-built server, keep its existing tools working, and use each new capability in a disposable environment. DevBridge is the architectural reference, not a package dependency or source-code handout.
+This is a **build-the-tool masterclass**. You extend your participant-built server, keep its existing tools working, and use each new capability in a disposable environment. All setup, authentication, compilation, guidance, and tool implementations belong to your project. No separate development MCP product, private repository, installer, or package feed is required.
 
 > **Use this file with GitHub Copilot:** attach it in the existing Schema MCP workspace. Start with the shared working agreement and Core Prompt 1. Complete one stage at a time. Do not ask Copilot to implement every module in one pass.
 >
@@ -10,25 +10,25 @@ This is a **build-the-tool masterclass**, not an installation guide for DevBridg
 
 ## Route and time
 
-Allow **2-3 hours for the core**, after completing the schema exercise. Advanced modules are separate sessions, not a promise to reproduce a development platform in one workshop. Budget **45-120 minutes per module**, longer for plugins, agent authoring, and Customer Insights. Provisioning, licensing, and connector consent are additional.
+Allow **2-3 hours for the core**, after completing the schema exercise. Use **45-120 minute sessions** to work through advanced modules, not as estimates for finishing each entire tool family. Implementing and verifying the complete catalogue is a multi-session development project. Provisioning, licensing, and connector consent are additional.
 
 | Route | Outcome |
 |---|---|
 | Prerequisite | A working local Schema MCP, including the account Coffee Purchasing Profile field. |
 | Core, stages 1-3 | A solution-aware MCP that creates a sample-request model, form, app, and verified synthetic records. |
-| Advanced, modules A-L | Extend the same MCP across every capability family in the coverage map. |
-| Completion | Demonstrate each implemented capability with evidence. Mark unavailable modules **Blocked**, not Passed. |
+| Advanced, modules A-L | Implement every tool in the catalogue and its documented operations in the same MCP. |
+| Completion | Demonstrate each tool with evidence. Mark unavailable operations **Blocked**, not Passed. |
 
 ### What "all skills" means here
 
-DevBridge exposes MCP tools, guidance, and on-demand tool families. These are different from VS Code `SKILL.md` files and Copilot Studio inline agent skills.
+You will build MCP tools, guidance, and on-demand tool families. These are different from VS Code `SKILL.md` files and Copilot Studio inline agent skills.
 
-This masterclass covers **all capability families** in the reference toolbelt. It does not require identical tool names, identical internal architecture, every parameter variant, or DevBridge's installer, telemetry, and distribution infrastructure. It includes inline agent skills in module H.
+The catalogue defines the required tool surface, not just example family names. Implement the listed reads, writes, lifecycle operations, setup options, and diagnostics. Keep your own architecture and packaging; telemetry and a graphical installer are not needed. Inline agent skills are included in module H.
 
 ## Before you start
 
 1. Complete [Create Dataverse Schema MCP](Create%20Dataverse%20Schema%20MCP.md), including the account field and form verification. Keep a recoverable baseline of your source and configuration.
-2. Use VS Code with GitHub Copilot Chat in agent mode. Retain your project's working .NET SDK and package versions. The original lab uses .NET 8; the current DevBridge reference runs on .NET 10. **Do not upgrade your host just to follow this exercise.**
+2. Use VS Code with GitHub Copilot Chat in agent mode. Retain your project's working .NET SDK and package versions. The original lab uses .NET 8. **Do not upgrade the host without a demonstrated dependency requirement and a separate reviewed migration.**
 3. Use a disposable Dynamics 365 CE / Dataverse environment. Confirm customization rights and record its organization URL and Power Platform environment ID separately.
 4. Create an unmanaged solution, for example display name **Coffee Delivery Lab**, unique name `CoffeeDeliveryLab`, with an approved publisher prefix. Examples below use `coffee`; substitute the actual prefix.
 5. Keep the existing OAuth provider. Never put secrets, access tokens, customer data, or connection credentials in prompts, source control, or evidence.
@@ -39,7 +39,7 @@ This masterclass covers **all capability families** in the reference toolbelt. I
 | Modules | Additional prerequisite |
 |---|---|
 | A | AI prompt entitlement/capacity for AI columns; an approved provider and data source for virtual tables. |
-| C-D | A compatible plugin compiler and Dataverse SDK. The reference targets .NET Framework 4.7.1 plugins, separately from the MCP host. On Windows, install the matching targeting pack if your compiler requires it. |
+| C-D | A compatible plugin compiler and Dataverse SDK. Target .NET Framework 4.7.1 for the plugin build profile, separately from the MCP host. On Windows, install the matching targeting pack if your compiler requires it. |
 | E | Power Automate licensing, permitted connectors, delegated service access, and consented test connections. A custom connector needs an approved test API. |
 | F-G | Business process flow privileges; a dedicated test security role and a separate test user. |
 | H | Copilot Studio entitlement and a compatible modern agent experience. SharePoint/OneDrive test content for knowledge, and an approved remote connector for runtime MCP tools. |
@@ -48,6 +48,222 @@ This masterclass covers **all capability families** in the reference toolbelt. I
 | K-L | A compatible console compiler; browser automation dependencies and interactive sign-in. |
 
 Missing prerequisites block the relevant branch, not the whole masterclass. Record the missing dependency and a concrete unblock action. Never disable tenant policy, authentication, or consent to make a demonstration work.
+
+## Set up your own delivery server
+
+These are **contracts to implement in your server**, not flags that already exist in the prerequisite project. Implement Setup Prompt before using the expanded configuration.
+
+### Dependencies and build boundaries
+
+Keep the existing `ModelContextProtocol`, `Microsoft.PowerPlatform.Dataverse.Client`, and `Microsoft.Extensions.Hosting` dependencies. Add dependencies only when implementing the corresponding module, select versions compatible with your host, pin them, and verify their licenses and restore/build results.
+
+| Capability | Library or mechanism | Implementation requirement |
+|---|---|---|
+| Delegated authentication | `Microsoft.Identity.Client`; broker support only if needed on the target platform | Use one authenticated session, acquire tokens for each approved resource separately, and keep the existing Dataverse OAuth route working. |
+| Plugins | `Microsoft.CrmSdk.CoreAssemblies` in plugin projects | Target the plugin runtime separately; preserve the assembly signing key and validate registration identity. |
+| In-process compilation | `Microsoft.CodeAnalysis.CSharp` | Resolve references and compile/sign the actual plugin source. Do not report success before inspecting compiler diagnostics and output. |
+| Build-tool compilation | Installed MSBuild/.NET SDK | Invoke the selected tool with bounded execution and captured diagnostics; respect the project's configured restore sources. |
+| Package resolution and packing | `NuGet.Protocol`, `NuGet.Frameworks`, or SDK restore/pack | Resolve compatible packages, inspect output, and distinguish a plugin package from a generic NuGet archive. |
+| SQL | `MarkMpn.Sql4Cds.Engine` | Execute against the shared Dataverse client, surface engine faults, and confirm affected rows for writes. |
+| YAML definitions | `YamlDotNet` | Parse typed BPF/app/agent/workflow inputs; validate before serialization or writes. |
+| Browser diagnostics | `PuppeteerSharp` or an equivalent maintained browser library | Provision its compatible browser through an approved route; preserve interactive authentication and redact diagnostics. |
+| Service APIs | `HttpClient` plus typed JSON models | Use resource-specific tokens and API contracts. A Dataverse token is not automatically valid for Flow Service or Power Apps. |
+
+Build the MCP host first. Compile plugins and console applications through separate profiles. For Windows plugin/console compatibility, support .NET Framework 4.7.1 where required. For a modern cross-platform console profile, use a locally installed supported .NET SDK. Cross-compilation against reference assemblies does not mean a .NET Framework executable runs natively on macOS.
+
+### Setup Prompt - Configuration, authentication, and launch
+
+```text
+Extend my existing Schema MCP with the setup contract in this exercise before adding
+the advanced tool families. Preserve the current DATAVERSE_ORG_URL OAuth path and tool names.
+Implement validated command-line options for projects root, output directory, compiler,
+project layout, optional package feed, and an opt-in local token endpoint.
+
+Implement InitializeConfigurationAndVerifyConnection and LoadExistingConfiguration.
+Select a project within the configured root and an existing unmanaged solution, or explicitly
+choose no solution. Persist only non-secret project/organization/solution settings.
+Verify organization identity on reload, resolve solution/publisher again, and reject drift
+before writes. Never infer read-only permissions merely from no selected solution.
+
+Interactive sign-in is the default. For explicitly selected client-credential mode,
+require the complete tenant/client/secret configuration and an authorized Dataverse
+application user. Fail on partial credentials rather than silently changing auth modes.
+Do not create app registrations, grant permissions, or write secrets without my approval.
+For delegated Flow Service, Power Apps, and administration calls, acquire the appropriate
+resource token through the approved session. Report unsupported headless operations as
+Blocked; do not reuse a Dataverse token against another service or disable consent.
+
+Implement startup validation and structured capability status. A failure in the optional
+token listener must be reported explicitly while unrelated MCP tools remain available.
+Log only to stderr. Build and test configuration parsing, invalid paths/ports/compiler,
+partial credentials, solution mismatch, reload, and MCP initialization over stdio.
+Stop before changing my VS Code configuration and present the exact merged entry for approval.
+```
+
+### Configuration contract
+
+| Setting | Default / required | Meaning |
+|---|---|---|
+| `--ProjectsRootDirectory` | Required for the expanded server | Absolute root for participant-owned lab projects; never allow project selection outside it. |
+| `--CompiledProjectOutputDirectory` | `bin` | Project-relative output path; reject absolute paths, traversal, and junction/symlink escapes. |
+| `--CompilerType` | `roslyn` | `roslyn` for in-process compilation or `msbuild` for installed build tools. Validate availability before building. |
+| `--ProjectType` | `subfolders` | Select an immediate child project, or use `directory` to select the root itself as one project. |
+| `--NuGetFeed` | Public nuget.org | Optional approved HTTPS source for server-managed package downloads. External restore/build still uses the project's `NuGet.config`. Do not override configured feeds silently. |
+| `--EnableTokenServer` | `false` | Opt-in loopback token helper for local console clients. Never needed for ordinary MCP customization tools. |
+| `--TokenServerPort` | `5050` when enabled | Validate 1-65535 and listener availability; never expose the helper beyond loopback. |
+| `DATAVERSE_ORG_URL` | Existing OAuth setting | Preserve the prerequisite project's organization URL input. |
+| `DATAVERSE_CONNECTION_URL` | Optional alias | Accept the alias for automation; if both URL settings are present and disagree, fail explicitly. |
+| `DATAVERSE_AUTH_MODE` | `Interactive` | `Interactive` or `ClientCredential`. Persist no secret or access token. |
+| `DATAVERSE_TENANT_ID`, `DATAVERSE_CLIENT_ID`, `DATAVERSE_CLIENT_SECRET` | All required in ClientCredential mode | Provision through an approved secret store/host environment. Never place a secret literal in the lab file or tracked configuration. |
+| `DATAVERSE_SOLUTION_UNIQUE_NAME` | Optional at launch | Resolve an unmanaged solution for customization, or select it with the connection tool. Reads can run without it. |
+| `DYNAMICS_CE_MCP_TOKEN` | Generated only for the enabled helper | Separate local bearer key, not a Dataverse access token. Protect storage and pass it only to approved child processes. |
+
+### Register the participant server in VS Code
+
+After implementing setup, merge this entry into the configuration opened by **MCP: Open User Configuration**. Preserve other servers. This example keeps the original project/DLL name; use your actual build output and target framework.
+
+```json
+{
+  "servers": {
+    "dynamics-ce-delivery": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "C:\\Projects\\DataverseSchemaMcp\\bin\\Debug\\net8.0\\DataverseSchemaMcp.dll",
+        "--ProjectsRootDirectory", "C:\\Projects\\CoffeeDeliveryLab",
+        "--CompiledProjectOutputDirectory", "bin",
+        "--CompilerType", "roslyn",
+        "--ProjectType", "directory",
+        "--EnableTokenServer", "false"
+      ],
+      "env": {
+        "DATAVERSE_ORG_URL": "${input:coffeeDeliveryOrgUrl}",
+        "DATAVERSE_AUTH_MODE": "Interactive",
+        "DATAVERSE_SOLUTION_UNIQUE_NAME": "CoffeeDeliveryLab"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "coffeeDeliveryOrgUrl",
+      "type": "promptString",
+      "description": "Disposable Dataverse organization URL",
+      "password": false
+    }
+  ]
+}
+```
+
+Create the participant-owned projects directory first. Stop the old instance of the **same DLL** before starting this entry so two processes do not share its project configuration or token port. Other independent MCP servers can stay registered, but use only `dynamics-ce-delivery` to prove this exercise's tools work.
+
+Start it through **MCP: List Servers**, complete interactive sign-in, then invoke `InitializeConfigurationAndVerifyConnection`. Verify the project path, organization, mode, solution, and publisher in its result. After restarting, invoke `LoadExistingConfiguration` and verify the same identities without persisting credentials.
+
+For CI/headless use, launch the same participant-built DLL with `DATAVERSE_AUTH_MODE=ClientCredential` and the three required credential variables supplied by the runner's secret manager. Give its application user only approved privileges in the disposable environment. Do not commit a client secret or assume the host expands generic secret placeholders; use that host's documented secret injection mechanism. Delegated-only tests remain separate.
+
+### Local console token contract
+
+Implement this only when module K needs shared authentication. It is not a remote MCP transport and must never be called by a deployed Dataverse plugin or a cloud agent.
+
+| Request/result | Contract |
+|---|---|
+| Request | `GET http://localhost:<port>/token`, authenticated by `Authorization: Bearer <local-helper-key>`. |
+| Ready | HTTP 200 JSON with `token` and `baseUri` for the confirmed Dataverse organization. Return only to authenticated local clients, never through an MCP tool result. |
+| Missing/wrong local key | HTTP 401; no token or organization detail in the error. |
+| Dataverse not connected/token unavailable | HTTP 503; no fabricated token or success response. |
+| Resource boundary | Loopback binding, protected bearer-key storage, bounded requests, no CORS exposure, redacted logs, and explicit shutdown. |
+
+Test wrong/missing keys and an unconnected server before testing a successful console connection. Keep the key out of command-line arguments, source files, package contents, and evidence. A listener bind failure must set token-helper capability to unavailable with an actionable error.
+
+## Required MCP tool catalogue
+
+**Implement every listed tool in your own server.** These names define the new tool contract, not preinstalled tools. Expose explicit MCP names and descriptions; preserve the prerequisite's snake-case tools as compatible wrappers around shared services. Do not create separate duplicate implementations to support naming aliases.
+
+Every tool needs typed parameters, explicit errors, and a capability check. Every write needs target/solution checks where applicable, approval, read-back, and dependency-safe cleanup. All list tools need bounded results and paging where the underlying service supports it.
+
+| Module | Tools to implement |
+|---|---|
+| Setup / Core 1 | `InitializeConfigurationAndVerifyConnection`, `LoadExistingConfiguration`, `GetDataverseSystemGuidance` |
+| Core 1 / A, metadata | `SearchEntitiesByTerm`, `GetEntityMetadata`, `GetEntityRelationships`, `GetOptionSetMapping`, `ManageOptionSetValue` |
+| Core 2 / A, schema | `CreateEntity`, `DeleteEntity`, `CreateField`, `DeleteAttribute`, `CreateLookupField`, `CreateOptionSetField`, `CreateFieldWithExistingGlobalOptionSet`, `CreateFileOrImageField`, `CreateAlternateKey`, `CreateManyToManyRelationship`, `CreateVirtualEntity`, `CreateFormulaField`, `CreateAIPromptColumn` |
+| Core 2 / A, prerequisite compatibility | Keep `create_table`, `create_field`, `create_option_set_field`, `publish_customizations`, and every other existing implemented schema/form/relationship tool working. Add global-choice creation if the prerequisite has not implemented it. |
+| B, form activation/discovery | `ActivateFormManagement`, `GetFormsForEntity`, `GetSectionsForForm`, `GetFormOutline` |
+| B, forms | `CreateFormFromTemplate`, `AddTabToForm`, `DeleteTabFromForm`, `AddFieldToFormSection`, `RemoveFieldFromForm`, `AddWebResourceToFormSection`, `AddSubgridToFormSection`, `UpdateRawFormXml`, `PatchFormXml` |
+| B, web resources | `CreateOrUpdateWebResource`, `AddWebResourceToForm`, `GetEntityWebResources`, `RemoveWebResourceFromForm` |
+| Core 3 / B, apps | `ActivateAppModules`, `GetAllAppModules`, `GetAppModuleDetailsByName`, `CreateAppModuleWithStructure`, `AddEntityToAppModule`, `AddWebResourceToAppModule`, `RemoveFromAppModule`, `SetAppModulePageIcon`, `SetTableIcon` |
+| B, command bar | `GetRibbonButtonsByAppAndEntity`, `GetAllRibbonButtonImages`, `CreateRibbonButton`, `DeleteRibbonButton` |
+| C / K, compilation | `CompilePluginProject`, `CompileConsoleApp`, `PackProjectAsNuget` |
+| C, registrations | `RegisterPluginAssemblyFromProject`, `RegisterPluginPackageFromProject`, `RegisterPluginType`, `RegisterPluginStep`, `AddImageToPluginStep`, `GetPluginRegistrations`, `ExportPluginRegistration`, `ReRegisterPluginsFromFile`, `DownloadPluginAssembly`, `UnregisterPluginType`, `UnregisterPluginAssembly`, `UnregisterPluginPackage` |
+| C, tracing | `ManagePluginTraceSetting`, `GetTodayPluginTraceLogsByType` |
+| D, APIs | `GetCustomApiGuidance`, `RegisterCustomApiFromProject`, `AddCustomApiRequestParameter`, `AddCustomApiResponseProperty`, `UnregisterCustomApi` |
+| E, flow activation/planning | `ActivatePowerAutomate`, `PowerAutomateGuidance` |
+| E, flows | `ListFlows`, `GetFlow`, `CreateFlow`, `UpdateFlow`, `DeleteFlow`, `ToggleFlow`, `ValidateFlow`, `RunFlow`, `TestFlow`, `GetRunActions`, `DiagnoseFlow` |
+| E, connections/catalog | `ListConnections`, `CreateConnection`, `ListConnectionReferences`, `CreateConnectionReference`, `BindConnectionReference`, `SearchConnectors`, `GetActionSchema` |
+| E, custom connectors | `ListCustomConnectors`, `GetCustomConnector`, `CreateCustomConnector`, `UpdateCustomConnector`, `DeleteCustomConnector`, `ImportOpenApiConnector` |
+| F, BPF | `GetBusinessProcessFlowGuidance`, `CreateOrUpdateBusinessProcessFlow`, `SetBusinessProcessFlowState` |
+| G, security | `GetUserRoles`, `ManageUserRole`, `ManageEntityAccessOnRole` |
+| H, agent discovery/guidance | `ActivateCopilotStudio`, `CopilotStudioGuidance`, `ListAgentModelSeries`, `ListAgentComponentTypes`, `ListAgents`, `GetAgent`, `ListAgentComponents` |
+| H, agent lifecycle | `CreateAgent`, `UpdateAgentInstructions`, `SetAgentModel`, `SetAgentConversationStarters`, `DeleteAgent`, `ValidateAgent`, `GetAgentEndpoint` |
+| H, components | `AddAgentSkill`, `UpdateAgentSkill`, `AddAgentKnowledge`, `UpdateAgentKnowledge`, `AddAgentWorkflowTool`, `AddAgentMcpTool`, `AddAgentConnectedAgentTool`, `DeleteAgentComponent` |
+| H, workflows | `CopilotWorkflowGuidance`, `BuildCopilotWorkflowFromTiles`, `CreateCopilotWorkflowFromTiles`, `UpdateCopilotWorkflowFromTiles`, `ListCopilotWorkflows`, `GetCopilotWorkflow`, `CreateCopilotWorkflow`, `UpdateCopilotWorkflow`, `ValidateCopilotWorkflowDefinition`, `DeleteCopilotWorkflow` |
+| I, journeys/channels | `EnableCijTools`, `GetCijCustomChannelGuidance`, `ConfigureCijCustomChannel`, `GetCijJourneyGuidance`, `ConfigureCijJourney` |
+| J / Core 3, data | `ExecuteDataverseHttpRequest`, `ExecuteSql` |
+| K, files/console guidance | `WriteProjectFile`, `ReadProjectFile`, `EditProjectFile`, `SearchProjectFiles`, `DeleteProjectItem`, `GetConsoleAppGuidance` |
+| L, browser | `ActivateBrowserAutomation`, `BrowserNavigate`, `BrowserWaitForAuth`, `BrowserSnapshot`, `BrowserClick`, `BrowserFill`, `BrowserType`, `BrowserPressKey`, `BrowserEvalJs`, `BrowserClose`, `ManualWebDebug`, `CaptureNetworkTraces` |
+| L, recovery | `RestartMcp` |
+
+### Parameter and behavior contracts
+
+Implement typed request/response models rather than a single unvalidated JSON passthrough. These minimum contracts complement each module's tests.
+
+| Boundary | Required inputs and behavior |
+|---|---|
+| Connection | Organization URL, selected project, optional solution unique name; return verified organization/project/mode/solution/publisher and service capability status. Reload revalidates, not just deserializes. |
+| Schema | Table/column logical names, display labels and supported type-specific options. Create lookup with target table and explicit cascades; N:N with both tables; key with column names; file/image with supported size/options; virtual table with provider/data-source IDs. |
+| Choice values | Table/column or global-choice identifier; explicit insert/update/delete operation, numeric value and localized labels as applicable. Discover mappings before mutation. Preserve existing values and reject in-use destructive changes. |
+| Formula | Table, column, output type, formula text. Support String, WholeNumber, Decimal, Float, DateTime, DateOnly and Boolean in the lab profile; reject Currency/Choice and formulas over the profile's 1000-character limit. |
+| AI prompt | Table, new column, prompt text, approved template identifier and input bindings. Verify a compatible prompt-column template, create the solution-owned `msdyn_aimodel`, publish through `AIModelPublish`, then create the AI-backed string attribute linked to that model. Verify generation independently. |
+| Form | Exact form/tab/section/control IDs, field names, view and relationship IDs for subgrids. Full XML replacement validates the whole document; delta operations support setAttributes/replaceElement/insertElement/removeElement/replaceText with exactly one target and schema-valid final XML. Preserve unrelated content. |
+| App | App ID or unambiguous name, typed YAML navigation, area/group/page targets, existing table/resource references, safe SVG input. Read the current unpublished draft, update scoped navigation, and explicitly publish. |
+| Web resource / ribbon | Resource name/type/content; form event/handler and execution-context option; app/table/location/button ID and handler. Validate references and avoid duplicate registrations. |
+| Compiler | Selected project, compiler profile and bounded output path; return compiler diagnostics, artifact identity/path and target framework. Validate strong naming before standalone plugin upload. |
+| Registration | Exact assembly/package/type identity; message/table/stage/mode/filtering attributes; image alias/type/columns; configuration and state. Export a versioned registration manifest, reject unknown fields, preflight all dependencies, and distinguish additive import from destructive wipe-and-recreate. Never export secure configuration values. |
+| Custom API | Unique name, binding, handler, processing policy; typed request/response names and types. Validate complete contracts before registration; preserve IDs and wire names on update/import. |
+| Trace | Explicit Get/Enable/Disable operation and level All/Exception; type filter for logs. Record and restore the original setting. |
+| Flow definition | Flow ID for updates; name, trigger, actions, connection references and trigger name for authoring. Replace a complete validated definition in place; never silently merge partial graphs. |
+| Flow validation | Return severity/category/payload path/message/fix. Check connector schemas, all connection-reference layers, nested runAfter graphs/cycles/scope boundaries, expressions and actual action references. |
+| Flow execution | Flow ID, optional trigger body, wait flag and bounded timeout. Return service run ID, observed terminal/pending state and per-action failures; timeout is not Passed. |
+| Connections | Connector ID, selected concrete connection ID and reference logical name. Creation may require interactive consent; binding must verify observed Connected/usable state. Discover connector operation schemas rather than guessing them. |
+| Custom connector | Approved HTTPS base URL, typed operation definitions and authentication scheme, or a validated OpenAPI document. Update operations by operationId; preserve unrelated operations; confirm deletion with dependency checks. |
+| BPF / roles | BPF ID and typed stage/step definition plus activation state; user/role/table IDs and privilege/depth for security. Confirm writes, preserve unrelated privileges, and verify using the intended non-admin identity. |
+| Agent | Agent ID/name, instructions, tenant-verified model series, starters and solution. Components carry parent/ID/kind/schema identity; partial updates preserve omitted values. Resolve semantic kind from payload, not numeric type alone. |
+| Agent tools | Workflow ID plus declared input schema and required association; runtime MCP connector/reference; connected agent schema name. Check actual dependencies and authentication before authoring; do not equate authoring credentials with runtime access. |
+| Copilot workflow | Typed tile specification or validated raw `clientdata`; updates keep workflow ID. A read-only builder returns generated actions, designer graph and mappings without creating a row. Validation must detect disagreement between all three. |
+| CIJ channel | Project-relative versioned manifest, operation plan/validate/apply, reviewed organization ID and saved operation ID. Apply performs reviewed solution export/augmentation/import; status/recovery observes existing submissions rather than repeating them. |
+| CIJ journey | Manifest path; operation plan/createDraft/planUpdate/updateDraft/createVersionDraft/validate/publish/status/stop; journey ID, expectedOrganizationId, operationId and expectedRowVersion where required. Validate dependencies and persist recovery state before writes. |
+| HTTP / SQL | Organization-relative Web API path/method/body and typed batch requests; SQL statement and approved bounded write scope. Return rows/paging or affected counts and individual faults. Never forward credentials to arbitrary URLs. |
+| Files | Project-relative path, read offset/limit, exact old/new text with optional replaceAll, bounded regex/glob search and item type/recursive deletion flag. Reject escapes and root deletion; fail non-unique edits unchanged. |
+| Browser | Approved URL, observed element selector/reference, value/key/script, wait timeout and capture filters. Keep authentication interactive, redact traces and close resources explicitly. |
+| Activation/restart | Idempotent family activation, updated tool list and capability report. Restart includes failed pending tool name, shutdown refusal and bounded retry guidance; reset families on the new session. |
+
+Use an operation result containing `operation`, resource IDs, observed state, warnings, and structured errors. Static validators additionally return `isValid` and issues with severity/code/path. Pending/unknown results retain operation/run IDs and must not be converted to success. Do not return tokens in any MCP result.
+
+### Catalogue implementation prompt
+
+```text
+Use the required tool catalogue and contracts in this file as the implementation checklist.
+For the current module, produce explicit MCP tool schemas and corresponding typed service
+methods. Reuse existing wrappers/services and preserve legacy tool signatures.
+Implement every listed operation, not just a representative create/read pair.
+Add guidance containing the supported inputs, examples, version-sensitive assumptions,
+dependency checks, manual consent/publishing boundaries, and actionable unsupported errors.
+Generate local synthetic fixtures for the inputs the guidance accepts.
+
+Test schema discovery through MCP tools/list, invalid input, approval refusal, observed
+positive/negative behavior, update identity preservation and confirmed cleanup for this module.
+Track each tool and operation separately. Unimplemented tools, missing environment assets,
+and unsupported API profiles remain Not implemented/Blocked, never family-level Passed.
+Do not use another MCP server or external private source as the implementation or test backend.
+```
 
 ## The scenario
 
@@ -77,7 +293,8 @@ Paste this before the first implementation prompt. It applies to every module.
 Work only in my participant-built Schema MCP project and confirmed disposable environment.
 Inspect the existing host, authenticated connection, tools, helpers, and tests first.
 Preserve current tool names, signatures, OAuth behavior, and published schema behavior.
-Reuse existing services; do not copy DevBridge source or install it as a shortcut.
+Reuse existing services and implement the catalogue in this project. Do not delegate
+the capability to another development MCP server or require access to private source.
 
 For each stage:
 1. Discover exact targets and capabilities read-only. Echo organization, project directory,
@@ -397,13 +614,28 @@ Restore the original memberships and privileges and read them back.
 
 **Depends on:** D for the optional API-backed service; E only for connector-backed branches, not basic Dataverse agent authoring.
 
-Start with [Build a Copilot Studio authoring MCP](copilot-studio-authoring-mcp.md). Its compatibility gate, core tool contracts, payload validation, and manual publish/runtime checks apply here. Implement that lab rather than maintaining a second conflicting recipe.
+Implement the following compatibility gate in this module. The [focused agent-authoring exercise](copilot-studio-authoring-mcp.md) is optional supplementary reading, not a prerequisite or an implementation dependency.
+
+In the disposable environment, create a minimal reference agent through the current Copilot Studio experience. Add an inline instruction skill if supported, save, publish manually, and test it. Inspect only that synthetic agent's definitions and solution membership to establish the accepted template, required settings, payload kinds, authentication, and model-series values. Do not publish tenant captures.
+
+For the modern profile used here, validate these shapes against the tenant before writing:
+
+| Surface | Profile to validate |
+|---|---|
+| Agent | `bot` created with `template=cliagent-1.0.0`; collision-resistant publisher-prefixed schema name. |
+| Settings | Exactly one required settings component, `componenttype=18`, YAML kind `DefaultFeedbackCollection`. |
+| Configuration | JSON `$kind` discriminators: `BotConfiguration`, `CLICopilotRecognizer`, `AgentSettings`, model `ModelConfig`, and instruction segments `StaticSegment`. Preserve authenticated-user configuration. |
+| Inline skill | `botcomponent`, `componenttype=9`, YAML `kind: InlineAgentSkill`, Markdown content with name/description/instructions and a `.skill.` schema-name infix. Type 13 is not this skill kind. |
+| Workflow tool | Matching declared trigger input schema and a real `botcomponent_workflow` association. |
+| Copilot workflow | `workflow` with `modernflowtype=1`; consistent executable definition, designer graph, and node/action mappings in `clientdata`. |
+
+A profile mismatch blocks direct authoring. Metadata existence alone does not prove compatibility. Guidance must identify the mismatch and the supported alternative, without reporting a manual workaround as successful implementation of the tool.
 
 **Prompt**
 
 ```text
-Complete the linked Copilot Studio authoring lab in this same Schema MCP project.
-Preserve its compatibility gate and reuse its services. Then extend capability coverage:
+Implement the compatibility-gated Copilot Studio tools in this same Schema MCP project.
+Reuse any authoring services already implemented; otherwise build them here. Cover:
 agent/model-series/component-type discovery; create/get/list and instruction updates;
 model selection and conversation starters; inline-skill add/update; SharePoint/OneDrive
 knowledge add/update; workflow, remote MCP, and connected-agent tools; validation and the
@@ -414,7 +646,7 @@ skill. Read back partial updates and verify that IDs/schema names and unrelated 
 are preserved. Add only approved synthetic knowledge; test retrieval separately from
 successful component creation or indexing status.
 
-Implement Copilot workflow guidance, list/get, tile-based creation/update, raw-definition
+Implement Copilot workflow guidance, list/get, read-only tile building, tile-based creation/update, raw-definition
 creation/update for validated unsupported tile shapes, static validation, and deletion.
 Keep executable actions, designer graph, and node mappings consistent. Attach the workflow
 with its required agent association; updating it must preserve the workflow ID and binding.
@@ -504,8 +736,8 @@ Serialize writes to the same path; do not clobber concurrent edits.
 Add console-app guidance and compilation plus NuGet packaging, reusing compiler services
 from module C. Build a console that counts only the synthetic lab Sample Requests.
 Discover the platform's supported target rather than forcing the MCP host framework onto it.
-Use a reviewed authenticated connection approach. If implementing the reference's shared
-local token server, bind loopback only, protect access, never log tokens, and keep it opt-in;
+Implement the local console token contract from the setup section when sharing authentication:
+bind loopback only, protect access, never log tokens, and keep it opt-in;
 do not expose it through a network listener or disable authentication to simplify the lab.
 
 Create, inspect, search, and edit the console source through my MCP file tools; compile and
@@ -535,7 +767,7 @@ As the toolset grows, add idempotent on-demand activation for Forms, App Modules
 Automate, Copilot Studio, Browser, and CIJ. Announce tool-list changes through the MCP SDK;
 verify the client actually discovers a newly loaded tool. Copilot Studio activation must
 not require Power Automate service access. Start a fresh session and verify hidden families
-are reset. Do not add a separate organization-sitemap family that the reference does not expose.
+are reset. This catalogue covers app-scoped navigation, not organization-wide sitemap editing.
 
 Add documented stale-tool-list recovery. Prefer the editor's server restart; an explicit
 restart tool is recovery-only, rejects new work during shutdown, and prevents restart loops.
@@ -547,9 +779,9 @@ previous write. Demonstrate a read-only retry, never automatically replay a depl
 
 ## Capability coverage map
 
-Use this as the masterclass checklist, not a claim that one successful core run covers every row. Tool names in DevBridge can change or consolidate; the acceptance behavior is the contract for your custom implementation.
+Use this as the evidence summary alongside the per-tool catalogue. One successful core run does not cover every row. A family passes only when its listed tools and operations have been implemented and verified through your own MCP.
 
-| Reference capability family | Stage | Required demonstration |
+| Capability family | Stage | Required demonstration |
 |---|---|---|
 | Connection/configuration and solution/no-solution context | Core 1 | Verify, save/load, reject solution-bound writes without a solution. |
 | Development guidance | Core 1, D, F, H, I, K | Guidance explains scope, dependencies, and authoring sequence. |
@@ -580,7 +812,7 @@ Use this as the masterclass checklist, not a claim that one successful core run 
 
 ## Final acceptance and cleanup
 
-For every selected module, show the implementation build, focused test results, and the evidence above. **Full masterclass completion requires every coverage-map row to pass.** A useful partial workshop can finish the core with advanced rows explicitly Blocked or Not run.
+For every selected module, show the implementation build, focused test results, and the evidence above. **Full masterclass completion requires every catalogue tool and its operations, setup/authentication profiles, and coverage-map row to pass.** A useful partial workshop can finish the core with advanced tools explicitly Not implemented, Blocked or Not run. External product installation or proxying another MCP is not completion.
 
 Before leaving the sandbox:
 
