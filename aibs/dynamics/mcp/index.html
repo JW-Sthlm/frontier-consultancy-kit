@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamics MCP | Frontier Consultancy</title>
+  <meta name="description" content="Build your own Dynamics MCP: start with Dataverse schema tools, expand into CE delivery, or specialize in Copilot Studio agent authoring.">
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--cp-link); text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 4px; }
+    .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      top: -80px;
+      left: 24px;
+      padding: 12px 16px;
+      background: var(--cp-surface);
+      z-index: 1;
+    }
+    .skip-link:focus { top: 12px; }
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--cp-border);
+    }
+    .brand { font-weight: 700; color: var(--cp-text); text-decoration: none; }
+    .hero { padding-block: 56px 32px; max-width: 880px; }
+    .eyebrow { margin: 0 0 12px; color: var(--cp-accent); font-size: 0.875rem; font-weight: 700; }
+    h1 { margin: 0 0 16px; font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.1; }
+    h2 { margin: 0 0 16px; font-size: 1.75rem; line-height: 1.25; }
+    h3 { margin: 0 0 16px; font-size: 1.375rem; line-height: 1.3; }
+    p { margin: 0 0 16px; }
+    .lead { font-size: 1.25rem; }
+    .scope {
+      padding: 24px;
+      background: var(--cp-bg-elevated);
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+    }
+    .scope p:last-child { margin-bottom: 0; }
+    .muted { color: var(--cp-text-muted); }
+    .exercises { padding-block: 40px 56px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+    .exercise-card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+    }
+    .exercise-card p { color: var(--cp-text-muted); }
+    .exercise-card .eyebrow { color: var(--cp-accent); }
+    .exercise-card .details { font-size: 0.875rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: auto;
+      padding: 12px 16px;
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+      border-radius: 0.625rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn:hover { background: var(--cp-accent-hover); }
+    footer { padding-block: 24px; border-top: 1px solid var(--cp-border); color: var(--cp-text-muted); }
+    footer p { margin: 0; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 32px); }
+      .scope, .exercise-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a class="brand" href="../index.html">Frontier Consultancy</a>
+      <a href="../index.html">Back to Dynamics 365</a>
+    </nav>
+  </header>
+  <main class="container" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">AI Business Solutions / Dynamics 365</p>
+      <h1 id="page-title">Dynamics MCP</h1>
+      <p class="lead">Build your own MCP toolbelt for AI-assisted Dynamics 365 delivery.</p>
+      <p>These three exercises show how GitHub Copilot can work with your own Model Context Protocol (MCP) server to author Dataverse models, deliver Customer Engagement solutions, and create Copilot Studio agents. Reuse existing Power Platform components and add focused tools instead of rebuilding the platform.</p>
+    </section>
+    <section class="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title">One foundation. Two ways to extend it.</h2>
+      <p><strong>Start with the Dataverse Schema MCP.</strong> Then choose the Dynamics CE Delivery masterclass for a broad delivery toolbelt, or the Copilot Studio exercise for a focused agent-authoring extension. You can use both routes together; the full masterclass is not a prerequisite for the focused agent lab.</p>
+      <p><strong>Scope:</strong> design-time authoring from VS Code, using your own server, authenticated connections, and a disposable environment. The coffee-roaster scenario connects schema, solution delivery, and agent configuration.</p>
+      <p class="muted">These are not runtime MCP connections for end users or blanket permission for autonomous changes. Each guide defines prerequisites, approval boundaries, and verification. Copilot Studio authoring is an experimental sandbox path with a tenant compatibility gate.</p>
+    </section>
+    <section class="exercises" aria-labelledby="exercises-title">
+      <h2 id="exercises-title">Choose your exercise</h2>
+      <p class="muted">Each tile opens its full Markdown guide in the Frontier Consultancy repository.</p>
+      <div class="grid">
+        <article class="exercise-card" aria-labelledby="schema-title">
+          <p class="eyebrow">Foundation / Start here</p>
+          <h3 id="schema-title">Create Dataverse Schema MCP</h3>
+          <p>Create a standalone server that authors the D365 CE model: tables, fields, choices, relationships, and form layouts. Build and verify the coffee-roaster schema from VS Code.</p>
+          <p class="details">Outcome: a working schema-authoring MCP that the other exercises extend.</p>
+          <a class="btn" href="https://github.com/JW-Sthlm/frontier-consultancy-kit/blob/main/aibs/dynamics/exercise/Create%20Dataverse%20Schema%20MCP.md" aria-label="Start Create Dataverse Schema MCP">Start exercise</a>
+        </article>
+        <article class="exercise-card" aria-labelledby="delivery-title">
+          <p class="eyebrow">Extension / Solution delivery</p>
+          <h3 id="delivery-title">Dynamics CE Delivery MCP</h3>
+          <p>Expand your schema server into a delivery toolbelt. Build a coffee-roaster app, then add modules for plugins, Custom APIs, forms, flows, security, agents, Customer Insights, and diagnostics.</p>
+          <p class="details">Core: 2-3 hours. Advanced modules are separate sessions with their own prerequisites and checks.</p>
+          <a class="btn" href="https://github.com/JW-Sthlm/frontier-consultancy-kit/blob/main/aibs/dynamics/exercise/dynamics-ce-delivery-mcp-masterclass.md" aria-label="Start Dynamics CE Delivery MCP">Start masterclass</a>
+        </article>
+        <article class="exercise-card" aria-labelledby="agent-title">
+          <p class="eyebrow">Extension / Agent authoring</p>
+          <h3 id="agent-title">Build a Copilot Studio authoring MCP</h3>
+          <p>Extend your schema server to create and revise an agent with instructions and an inline skill. Add a workflow-backed tool in the advanced section, preserving component identity on updates.</p>
+          <p class="details">Core: 90-120 minutes. Advanced workflow: 45-60 minutes. Compatibility checks, manual publishing, and runtime testing required.</p>
+          <a class="btn" href="https://github.com/JW-Sthlm/frontier-consultancy-kit/blob/main/aibs/dynamics/exercise/copilot-studio-authoring-mcp.md" aria-label="Start Copilot Studio authoring MCP">Start exercise</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="container">
+    <p>Frontier Consultancy / Dynamics 365. <a href="../index.html">Explore the other Dynamics exercises</a>.</p>
+  </footer>
+</body>
+</html>
