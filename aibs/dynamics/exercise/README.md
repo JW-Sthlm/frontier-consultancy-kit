@@ -8,7 +8,7 @@ For custom apps, automations, agents, portals, or analytics, use the separate [P
 
 Choose an exercise below. For ERP, read the setup page before the workshop page.
 
-For MCP-building, start with the [Dynamics MCP overview](../mcp/index.html). It explains the scope of the three related exercises and helps you choose a schema, delivery, or agent-authoring route.
+For MCP-building, start with the [Dynamics MCP overview](../mcp/index.html). It covers two exercises: the Schema MCP foundation and the Delivery MCP masterclass, including Power Automate, Copilot Studio, and agent-flow configuration.
 
 | When | File | What it covers |
 |---|---|---|
@@ -18,9 +18,8 @@ For MCP-building, start with the [Dynamics MCP overview](../mcp/index.html). It 
 | **RFP track - in the workshop** | [rfp-exercise.md](rfp-exercise.md) | Turn a raw multi-file RFP into a structured, traceable, export-ready response, entirely in Microsoft Scout Co-create with the RFP processing skill. |
 | **Contact Centre track** | [contact-center-business-skills.md](contact-center-business-skills.md) | Step-by-step guide, prompts, and reusable Business Skill templates for Copilot Studio with Dynamics 365 Contact Centre scenarios. |
 | **CE tool building** | [Create Dataverse Schema MCP](Create%20Dataverse%20Schema%20MCP.md) | Build a custom MCP for Dataverse schema and form authoring. |
-| **CE tool building - masterclass** | [Dynamics CE Delivery MCP](dynamics-ce-delivery-mcp-masterclass.md) | Extend the Schema MCP into a delivery toolbelt: a core coffee-roaster app, then advanced modules covering every DevBridge capability family. Separate prerequisites and verification for each module. |
+| **CE tool building - masterclass** | [Dynamics CE Delivery MCP](dynamics-ce-delivery-mcp-masterclass.md) | Extend the Schema MCP into a delivery toolbelt for Dynamics CE, Power Automate, Copilot Studio, and agent-flow configuration. Includes the merged agent-authoring walkthrough, a core coffee-roaster app, and advanced modules with separate prerequisites and verification. |
 | **CE agentic app building** | [Outlook to Dynamics 365: Agentic Data Capture](outlook-d365-data-capture-exercise.md) | Build a coffee-roaster Outlook app using a read-only Copilot Studio agent, mailbox context, and guarded CRM saves. Includes setup, delivery MCP prompts, optional cases/Graph, and the data foundation for later agentic analysis. |
-| **Copilot Studio tool building** | [Build an agent-authoring MCP](copilot-studio-authoring-mcp.md) | Extend the schema MCP to create and revise an agent with an inline skill. Includes an advanced workflow-backed tool section. Experimental sandbox lab. |
 
 ## Track
 

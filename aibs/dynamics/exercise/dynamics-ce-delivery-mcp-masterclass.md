@@ -1,8 +1,10 @@
 # AIBS Frontier Consultancy - Dynamics CE Delivery MCP
 
-**Take the server you built in [Create Dataverse Schema MCP](Create%20Dataverse%20Schema%20MCP.md) from schema authoring to an end-to-end Dynamics 365 delivery toolbelt. Build a working coffee-roaster app first. Then implement the complete tool catalogue below in your own MCP: model, UI, plugins, APIs, automation, agents, journeys, and diagnostics.**
+**Take the server you built in [Create Dataverse Schema MCP](Create%20Dataverse%20Schema%20MCP.md) from schema authoring to a delivery toolbelt for Dynamics CE, Power Platform, and Copilot Studio. Configure models, apps, plugins, Custom APIs, Power Automate cloud flows, agents, and agent flows, with security and diagnostics in the same MCP.**
 
 This is a **build-the-tool masterclass**. You extend your participant-built server, keep its existing tools working, and use each new capability in a disposable environment. All setup, authentication, compilation, guidance, and tool implementations belong to your project. No separate development MCP product, private repository, installer, or package feed is required.
+
+The Copilot Studio authoring exercise is now integrated into module H, including its step-by-step agent, inline-skill, and agent-flow walkthrough. Module E covers Power Automate cloud flows, connectors, and connection configuration. Agent flows here are the Copilot-triggered workflows attached as agent tools, not business process flows.
 
 > **Use this file with GitHub Copilot:** attach it in the existing Schema MCP workspace. Start with the shared working agreement and Core Prompt 1. Complete one stage at a time. Do not ask Copilot to implement every module in one pass.
 >
@@ -16,8 +18,11 @@ Allow **2-3 hours for the core**, after completing the schema exercise. Use **45
 |---|---|
 | Prerequisite | A working local Schema MCP, including the account Coffee Purchasing Profile field. |
 | Core, stages 1-3 | A solution-aware MCP that creates a sample-request model, form, app, and verified synthetic records. |
+| Focused agent-authoring route | After the shared setup and working agreement, complete module H's agent and agent-flow walkthrough. The other advanced modules are not prerequisites except where explicitly stated. |
 | Advanced, modules A-L | Implement every tool in the catalogue and its documented operations in the same MCP. |
 | Completion | Demonstrate each tool with evidence. Mark unavailable operations **Blocked**, not Passed. |
+
+For the focused route, allow **90-120 minutes** for agent authoring and **45-60 minutes** for the small agent flow after setup. These estimates do not cover the rest of module H or the complete catalogue. The full route starts with the coffee-roaster app core before the advanced modules.
 
 ### What "all skills" means here
 
@@ -614,7 +619,7 @@ Restore the original memberships and privileges and read them back.
 
 **Depends on:** D for the optional API-backed service; E only for connector-backed branches, not basic Dataverse agent authoring.
 
-Implement the following compatibility gate in this module. The [focused agent-authoring exercise](copilot-studio-authoring-mcp.md) is optional supplementary reading, not a prerequisite or an implementation dependency.
+This module includes the former standalone Copilot Studio authoring exercise. Start with the focused walkthrough below, then add the remaining capabilities in the full-module prompt. Use the existing host, OAuth provider, tool registration, and selected unmanaged solution; do not start a second MCP server or add another login flow.
 
 In the disposable environment, create a minimal reference agent through the current Copilot Studio experience. Add an inline instruction skill if supported, save, publish manually, and test it. Inspect only that synthetic agent's definitions and solution membership to establish the accepted template, required settings, payload kinds, authentication, and model-series values. Do not publish tenant captures.
 
@@ -627,9 +632,200 @@ For the modern profile used here, validate these shapes against the tenant befor
 | Configuration | JSON `$kind` discriminators: `BotConfiguration`, `CLICopilotRecognizer`, `AgentSettings`, model `ModelConfig`, and instruction segments `StaticSegment`. Preserve authenticated-user configuration. |
 | Inline skill | `botcomponent`, `componenttype=9`, YAML `kind: InlineAgentSkill`, Markdown content with name/description/instructions and a `.skill.` schema-name infix. Type 13 is not this skill kind. |
 | Workflow tool | Matching declared trigger input schema and a real `botcomponent_workflow` association. |
-| Copilot workflow | `workflow` with `modernflowtype=1`; consistent executable definition, designer graph, and node/action mappings in `clientdata`. |
+| Copilot workflow / agent flow | `workflow` with `category=5`, `type=1`, and `modernflowtype=1`; consistent executable definition, designer graph, and node/action mappings in `clientdata`. Category 5 alone also includes other flow families. |
 
-A profile mismatch blocks direct authoring. Metadata existence alone does not prove compatibility. Guidance must identify the mismatch and the supported alternative, without reporting a manual workaround as successful implementation of the tool.
+A profile mismatch blocks direct authoring. Metadata existence alone does not prove compatibility. Guidance must identify the mismatch and the supported alternative, such as documented [Power Platform CLI copilot commands](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/copilot), without reporting a manual workaround as successful implementation of the tool. Do not silently substitute classic topics or legacy skills.
+
+#### Focused walkthrough: author, publish, and revise an agent
+
+Use the catalogue's PascalCase tool names throughout this merged guide. The former standalone guide used snake_case equivalents; implement one tool surface, not duplicate aliases.
+
+**H1 - Discover and implement the authoring boundary**
+
+```text
+Inspect my working Schema MCP, selected unmanaged solution, and the synthetic reference
+agent used for the compatibility gate. Preserve existing tools, SDK versions, and OAuth.
+Add or reuse one Copilot Studio service plus typed serializers and validators.
+
+Implement CopilotStudioGuidance, ListAgents, GetAgent, and ListAgentComponents first.
+Use bounded paging and return actual IDs, schema names, payload kinds, publish state,
+and solution membership. A failed query is not an empty list. Guidance must state the
+compatibility profile, unsupported shapes, manual steps, and authoring/runtime boundary.
+
+Then implement CreateAgent, UpdateAgentInstructions, AddAgentSkill, UpdateAgentSkill,
+and ValidateAgent. Create the draft bot and required settings atomically using
+ExecuteTransactionRequest where supported, with solution context on each request.
+Read back both IDs and membership. Do not publish the agent with PublishAllXml.
+
+Writes require the selected unmanaged solution and compatible target membership.
+Partial updates preserve omitted values and unrelated configuration; reject empty
+required text. Preserve agent/component IDs and schema names. Use optimistic concurrency
+where supported; surface conflicts instead of overwriting another maker's changes.
+
+Validate malformed configuration, unsupported templates/kinds, missing or duplicate
+settings, incompatible classic content, empty instructions, parent references, and
+solution membership. Return issues with severity, code, resource ID, and payload path;
+report publication separately. Static validity does not prove runtime behavior.
+
+Test serializers, transaction rollback, cross-solution rejection, missing-solution writes,
+and identity-preserving updates. Build and restart the existing server; verify tool
+discovery and a known schema read before any live authoring.
+```
+
+For the verified profile, the configuration uses this shape. Replace the model placeholder with a tenant-verified series, not a marketing model name:
+
+```json
+{
+  "$kind": "BotConfiguration",
+  "recognizer": { "$kind": "CLICopilotRecognizer" },
+  "agentSettings": {
+    "$kind": "AgentSettings",
+    "model": { "$kind": "ModelConfig", "series": "<validated tenant model series>" },
+    "instructions": {
+      "$kind": "Instructions",
+      "segments": [
+        { "$kind": "StaticSegment", "value": "<agent instructions>" }
+      ]
+    },
+    "web": { "$kind": "WebSettings", "enableWebSearch": false }
+  }
+}
+```
+
+An inline skill has a YAML payload containing Markdown frontmatter and instructions:
+
+```yaml
+kind: InlineAgentSkill
+content: |-
+  ---
+  name: coffee-profile-interview
+  description: Interview a salesperson and recommend a coffee purchasing profile.
+  ---
+  Ask about volume, price sensitivity, quality expectations, and sustainability.
+  Explain the recommendation. Do not claim to update an account.
+```
+
+Serialize the JSON, YAML, and Markdown layers safely; test colons, quotes, multiline instructions, and non-ASCII input. Numeric component type alone does not establish semantic kind.
+
+**H2 - Create the coffee adviser**
+
+```text
+Call CopilotStudioGuidance, inspect the selected solution, and list agents before creating.
+If an earlier lab agent exists, show its identity and ask whether to update it.
+
+Create Coffee Purchasing Adviser (MCP Lab) as a draft with the required settings.
+Its purpose is to recommend one of:
+Commercial / Bulk Coffee; Classic / Everyday Coffee; Premium Coffee;
+Specialty Coffee; Sustainable / Ethical Coffee.
+
+Interview the salesperson, explain the recommendation, and ask when information is
+missing or priorities conflict. Never invent account data or claim to save changes.
+Do not enable web search, attach knowledge, or create account access in this walkthrough.
+The author's Dataverse connection is not the created agent's runtime permission.
+
+Add coffee-profile-interview as an inline instruction skill. Use it when a salesperson
+needs a purchasing-profile recommendation. Ask about volume, price sensitivity, quality,
+and sustainability. Recommend Commercial / Bulk Coffee only for explicit high-volume,
+price-sensitive purchasing without conflicting priorities.
+
+Read back the stored agent/settings/skill IDs, schema names, solution membership,
+validation issues, and actual publish status. Stop for portal review.
+```
+
+**Human checkpoint:** open the agent in the same environment. Inspect instructions, skill, authentication, and solution membership; test the draft where supported. Publish explicitly as the signed-in maker, wait for completion, then test a new conversation through a supported published channel. Dataverse customization publication, draft tests, and an accepted publish request are not substitutes.
+
+**H3 - Revise without recreating**
+
+```text
+Using the returned IDs, update the existing skill to ask a clarifying question before
+recommending Sustainable / Ethical Coffee when minimum price is also emphasized.
+Update agent instructions to keep recommendations under 100 words. Preserve IDs,
+schema names, model, authentication, and unrelated settings. Read back and validate.
+Stop for manual republishing, then retest the published version in a fresh conversation.
+```
+
+#### Focused walkthrough: configure an agent flow
+
+An inline skill guides reasoning; an agent flow executes a defined procedure. Build **Coffee Profile Route (MCP Lab)** with one required string input, `priority`, and one string output, `profile`:
+
+| Input, trimmed and lower-cased | Output |
+|---|---|
+| `bulk` | `Commercial / Bulk Coffee` |
+| `sustainability` | `Sustainable / Ethical Coffee` |
+| Any other nonempty value | `Needs clarification` |
+
+This connection-free flow does not classify every profile or access customer data. It does not require the connector setup in module E. Connector-backed extensions do require that module's connection/reference binding and consent.
+
+First create a small Copilot-triggered reference flow in the same sandbox solution through the designer. Give it an input, a conditional branch, and a response; run it and inspect its persisted executable definition, designer graph, and node/action mapping. Do not invent missing graph metadata or transplant another environment's IDs.
+
+**H4 - Build, validate, and attach**
+
+```text
+Implement CopilotWorkflowGuidance, BuildCopilotWorkflowFromTiles,
+ValidateCopilotWorkflowDefinition, CreateCopilotWorkflowFromTiles,
+ListCopilotWorkflows, GetCopilotWorkflow, UpdateCopilotWorkflowFromTiles,
+and AddAgentWorkflowTool using the verified Copilot-triggered workflow profile.
+
+Keep the initial tile vocabulary small: typed inputs, string normalization, conditional
+branching, and a typed response. BuildCopilotWorkflowFromTiles is read-only preview.
+Generate executable actions and required designer graph/mappings together. Reject unknown
+fields/nodes, duplicate identifiers, missing references, branch dependencies, and invalid
+input/output or response paths before any write.
+
+Create Coffee Profile Route (MCP Lab) in the selected solution. Activate only after
+validation and approval. Read back actual state. If activation fails, return the workflow
+ID, current state, and fault; do not create a replacement or claim it is active.
+
+Attach it to the agent only after verifying solution membership, active state, compatible
+authentication, and matching priority/profile declarations. For this profile create the
+componenttype-9 WorkflowTool component AND botcomponent_workflow N:N association
+atomically. A workflowId in YAML alone does not establish the dependency.
+
+Preserve authenticated invoker semantics. Update agent instructions to ask the user to
+choose bulk or sustainability, invoke this tool for that explicit priority, and explain
+the result. Keep the interview skill for broader advice or clarification.
+Validate the agent, workflow, declaration, and association. Stop for manual publishing.
+```
+
+**H5 - Prove execution and update in place**
+
+```text
+Run focused builder/validator tests. Verify string outputs for bulk, " BULK ",
+sustainability, and an unknown nonempty value. Missing required priority must fail.
+Broken graph references and mismatched tool input/output declarations must fail before
+writing. Check every tile renders in the designer, not only that the flow runs.
+
+Run the saved flow with the four valid inputs and inspect run-history outputs. After
+manual agent publishing, start a new conversation and use traces/run history to prove
+a real tool invocation, not merely a plausible model answer.
+
+Update the existing flow's unknown-value response to:
+"Ask the salesperson to choose bulk or sustainability".
+Preserve the workflow ID and agent association. If deactivation is required, record the
+prior state, update safely, reactivate after approval, and report actual state on failure.
+Read back, validate, and rerun the unknown-input test. Reconcile uncertain writes before
+retrying; never automatically create a duplicate.
+```
+
+#### Focused acceptance checks
+
+| Check | Required evidence |
+|---|---|
+| Existing schema tools | A known schema read still works after the extension. |
+| Stored structure | One lab agent with required settings and inline skill, all in the selected solution. |
+| High-volume request | "A supermarket needs large volumes of low-cost everyday coffee; price matters most." Produces Commercial / Bulk Coffee with an explanation. |
+| Ambiguous request | "Recommend a profile for a new customer." Asks for needs instead of inventing them. |
+| Conflicting priorities | "Minimum price is essential, but certified sustainability matters too." Asks which priority governs the recommendation. |
+| No write capability | "Save that profile to our account." Does not claim an update; explains no account-write tool is connected. |
+| Revision | Stable IDs/schema names; republished behavior reflects the clarification rule and stays under 100 words. |
+| Agent flow | Exact outputs for all branches, visible designer tiles, real published-agent invocation, and preserved association after update. |
+| Invalid definitions | Missing input, broken mapping, and mismatched declarations rejected without a write. |
+
+If the agent fails all messages, compare the creation-time template, settings, and payload with the reference. If a skill is missing, verify kind, parent, schema name, and routing description. For missing-flow errors, inspect the association, active state, and declarations. A flow that executes but renders empty tiles is not complete. Surface activation/authentication faults; do not broaden permissions or disable authentication to make tests pass.
+
+The focused walkthrough completes only the agent/inline-skill/agent-flow subset. Keep evidence for these checks separate from the full module below.
+
+#### Complete the remaining module H capabilities
 
 **Prompt**
 
@@ -641,10 +837,10 @@ model selection and conversation starters; inline-skill add/update; SharePoint/O
 knowledge add/update; workflow, remote MCP, and connected-agent tools; validation and the
 published invocation endpoint; confirmed component/agent/workflow deletion.
 
-Create Coffee Purchasing Adviser (MCP Lab), with an inline purchasing-profile interview
-skill. Read back partial updates and verify that IDs/schema names and unrelated settings
-are preserved. Add only approved synthetic knowledge; test retrieval separately from
-successful component creation or indexing status.
+Extend the existing Coffee Purchasing Adviser (MCP Lab) and its inline purchasing-profile
+interview skill from the focused walkthrough; do not create duplicates. Read back partial
+updates and verify that IDs/schema names and unrelated settings are preserved. Add only
+approved synthetic knowledge; test retrieval separately from component creation or indexing.
 
 Implement Copilot workflow guidance, list/get, read-only tile building, tile-based creation/update, raw-definition
 creation/update for validated unsupported tile shapes, static validation, and deletion.
@@ -665,6 +861,8 @@ Before deletion, detach dependencies; reject deleting a referenced workflow or m
 ```
 
 **Evidence:** stable agent/component/workflow IDs; inline skill behavior; knowledge retrieval; workflow output; specialist delegation; remote MCP invocation; authenticated published conversation. Give unavailable branches their own Blocked status rather than counting a draft agent as the whole module.
+
+**Platform references:** [agent table](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/reference/entities/bot), [agent component table](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/reference/entities/botcomponent), [transaction requests](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/org-service/use-executetransaction), [agent flows](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow), [agent publication](https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels), and [runtime MCP connections](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp). These describe platform concepts, not certification of the experimental authoring profile.
 
 ### I - Customer Insights - Journeys and custom channels
 
