@@ -44,7 +44,7 @@ You will do it in three phases.
 
 ## What you will do
 
-**Next exercises:** follow the [Dynamics CE Delivery MCP masterclass](dynamics-ce-delivery-mcp-masterclass.md) to extend this server into a complete delivery toolbelt, with a core coffee-roaster app and advanced modules covering DevBridge capabilities. For a focused agent-authoring path, [extend your schema MCP to create Copilot Studio agents](copilot-studio-authoring-mcp.md). That experimental sandbox lab adds agent instructions, an inline skill, validation, and an advanced workflow-backed tool.
+**Next exercise:** follow the [Dynamics CE Delivery MCP masterclass](dynamics-ce-delivery-mcp-masterclass.md) to extend this server into a delivery toolbelt for Dynamics CE, Power Automate, Copilot Studio, and agent-flow configuration. The merged [Copilot Studio module](dynamics-ce-delivery-mcp-masterclass.md#h---copilot-studio-agents-inline-skills-knowledge-and-tools) includes a focused walkthrough for agent instructions, inline skills, validation, and a workflow-backed tool.
 
 ### Scope for this exercise
 
