@@ -948,6 +948,8 @@ Preview cleanup of the exact generated files, then delete only those confirmed p
 
 ### L - Browser diagnostics, dynamic activation, and recovery
 
+This module covers browser capabilities, not a Playwright Test suite. For a focused test-authoring workflow using the existing Coffee Purchasing Profile field, see [Test the Coffee Roaster Drop-down with Playwright](coffee-roaster-playwright-testing.md). It runs Playwright locally alongside your MCP and does not require replacing this module's browser engine.
+
 **Prompt**
 
 ```text
