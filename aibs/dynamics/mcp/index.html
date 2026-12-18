@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dynamics MCP | Frontier Consultancy</title>
-  <meta name="description" content="Build your own Dynamics MCP: start with Dataverse schema tools, then expand into Dynamics CE, Power Automate, Copilot Studio, and agent-flow configuration.">
+  <meta name="description" content="Dynamics MCP delivery use cases: build a schema toolbelt, extend into Dynamics CE and Copilot Studio, and define company and project rules for solutions and schema prefixes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -151,17 +151,17 @@
       <p class="eyebrow">AI Business Solutions / Dynamics 365</p>
       <h1 id="page-title">Dynamics <span class="accent">MCP</span></h1>
       <p class="lead">Build your own MCP toolbelt for AI-assisted Dynamics CE, Power Platform and Copilot Studio delivery.</p>
-      <p>Two exercises to build your own Model Context Protocol (MCP) server and help GitHub Copilot configure and extend Dataverse, Power Automate, and Copilot Studio.</p>
+      <p>Build your own Model Context Protocol (MCP) server, extend its delivery capabilities, and apply it to company rules, agentic apps, and Playwright testing.</p>
     </section>
     <section class="scope" aria-labelledby="scope-title">
       <h2 id="scope-title">One foundation. One delivery toolbelt.</h2>
-      <p><strong>Start with the Dataverse Schema MCP.</strong> Then extend it with Dynamics CE Delivery MCP, including Power Automate, Copilot Studio, and agent-flow configuration. The agent-authoring walkthrough is now part of the masterclass; choose its focused module without implementing every other advanced capability first.</p>
+      <p><strong>Start with the Dataverse Schema MCP.</strong> Then define company and project rules for its use, or extend it with Dynamics CE Delivery MCP, including Power Automate, Copilot Studio, and agent-flow configuration. The agent-authoring walkthrough is now part of the masterclass; choose its focused module without implementing every other advanced capability first.</p>
       <p><strong>Scope:</strong> design-time authoring from VS Code, using your own server, authenticated connections, and a disposable environment. The coffee-roaster scenario connects schema, solution delivery, and agent configuration.</p>
       <p class="muted">These are not runtime MCP connections for end users or blanket permission for autonomous changes. Each guide defines prerequisites, approval boundaries, and verification. Copilot Studio authoring is an experimental sandbox path with a tenant compatibility gate.</p>
     </section>
     <section class="exercises" aria-labelledby="exercises-title">
       <h2 id="exercises-title">Build your MCP in two steps</h2>
-      <p class="muted">Complete the Schema MCP foundation first, then extend it with the Delivery MCP masterclass. Each tile opens its full Markdown guide in the Frontier Consultancy repository.</p>
+      <p class="muted">Complete the Schema MCP foundation first, then extend it with the Delivery MCP masterclass. Each tile opens the full guide in the Frontier Consultancy kit on GitHub.</p>
       <div class="grid">
         <article class="exercise-card" aria-labelledby="schema-title">
           <div class="card-icon" aria-hidden="true">&#129520;</div>
@@ -178,6 +178,36 @@
           <p>Expand your schema server into a toolbelt for Dynamics CE, Power Automate, Copilot Studio, and agent-flow configuration. Build apps, plugins, Custom APIs, cloud flows, agents, inline skills, and workflow-backed tools, with security and diagnostics.</p>
           <p class="details">Core: 2-3 hours. Advanced modules are separate sessions with their own prerequisites and checks.</p>
           <a class="btn" href="https://github.com/JW-Sthlm/frontier-consultancy-kit/blob/main/aibs/dynamics/exercise/dynamics-ce-delivery-mcp-masterclass.md" aria-label="Start Dynamics CE Delivery MCP">Start masterclass</a>
+        </article>
+      </div>
+    </section>
+    <section class="exercises" aria-labelledby="use-cases-title">
+      <h2 id="use-cases-title">Delivery Use Cases</h2>
+      <p class="muted">Apply your MCP to company and project delivery workflows. Start with the Schema MCP foundation; the Delivery MCP masterclass is optional for the rules exercise.</p>
+      <div class="grid">
+        <article class="exercise-card" aria-labelledby="rules-title">
+          <div class="card-icon" aria-hidden="true">&#128203;</div>
+          <p class="eyebrow">Apply your delivery standards</p>
+          <h3 id="rules-title">Define Company and Project Specific Rules</h3>
+          <p>Create a reusable rules skill for your MCP workflow. Specify the dedicated solution, publisher and schema-name prefix, then verify that Copilot follows the rules and the server rejects conflicting writes.</p>
+          <p class="details">Outcome: company standards, project settings, and a tested rules-aware MCP workflow. Start after the Schema MCP foundation; the masterclass is optional.</p>
+          <a class="btn" href="https://github.com/JW-Sthlm/frontier-consultancy-kit/blob/main/aibs/dynamics/exercise/define-company-and-project-specific-rules.md" aria-label="Start Define Company and Project Specific Rules">Start exercise</a>
+        </article>
+        <article class="exercise-card" aria-labelledby="outlook-title">
+          <div class="card-icon" aria-hidden="true">&#128231;</div>
+          <p class="eyebrow">Build an agentic business app</p>
+          <h3 id="outlook-title">Outlook to Dynamics 365: Agentic Data Capture</h3>
+          <p>Build Coffee Sales Capture, an Outlook add-in that combines email context, Dynamics 365 records, and a read-only Copilot Studio agent. Review evidence-backed account and opportunity suggestions, then explicitly confirm a guarded CRM save.</p>
+          <p class="details">Two facilitated build sessions after setup. Use your Delivery MCP at design time; verify one received email activity in the chosen record's timeline without duplicate saves.</p>
+          <a class="btn" href="https://github.com/JW-Sthlm/frontier-consultancy-kit/blob/main/aibs/dynamics/exercise/outlook-d365-data-capture-exercise.md" aria-label="Start Outlook to Dynamics 365: Agentic Data Capture">Start exercise</a>
+        </article>
+        <article class="exercise-card" aria-labelledby="playwright-title">
+          <div class="card-icon" aria-hidden="true">&#129514;</div>
+          <p class="eyebrow">Create and run browser tests</p>
+          <h3 id="playwright-title">Test the Coffee Roaster Drop-down with Playwright</h3>
+          <p>Turn the Coffee Purchasing Profile requirement into test cases and repeatable Playwright tests. Verify the five choices, placement below Ownership, and save/reopen behavior, with independent persisted-value checks through your Dynamics MCP.</p>
+          <p class="details">90-120 minutes after setup. Reuse the Schema MCP lab; run Playwright locally alongside your MCP. The masterclass already covers browser diagnostics, not this focused test suite.</p>
+          <a class="btn" href="https://github.com/JW-Sthlm/frontier-consultancy-kit/blob/main/aibs/dynamics/exercise/coffee-roaster-playwright-testing.md" aria-label="Start Test the Coffee Roaster Drop-down with Playwright">Start exercise</a>
         </article>
       </div>
     </section>
