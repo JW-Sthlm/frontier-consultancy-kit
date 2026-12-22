@@ -8,7 +8,7 @@ For custom apps, automations, agents, portals, or analytics, use the separate [P
 
 Choose an exercise below. For ERP, read the setup page before the workshop page.
 
-For MCP-building, start with the [Dynamics MCP overview](../mcp/index.html). It covers two exercises: the Schema MCP foundation and the Delivery MCP masterclass, including Power Automate, Copilot Studio, and agent-flow configuration.
+For MCP-building, start with **Build your MCP in two steps** on the [Dynamics MCP overview](../mcp/index.html): the Schema MCP foundation and the Delivery MCP masterclass (including Power Automate, Copilot Studio, and agent-flow configuration). The separate **Delivery Use Cases** section adds company/project rules, Outlook agentic data capture, and Playwright tests for the coffee-roaster choice field.
 
 | When | File | What it covers |
 |---|---|---|
@@ -19,7 +19,9 @@ For MCP-building, start with the [Dynamics MCP overview](../mcp/index.html). It 
 | **Contact Centre track** | [contact-center-business-skills.md](contact-center-business-skills.md) | Step-by-step guide, prompts, and reusable Business Skill templates for Copilot Studio with Dynamics 365 Contact Centre scenarios. |
 | **CE tool building** | [Create Dataverse Schema MCP](Create%20Dataverse%20Schema%20MCP.md) | Build a custom MCP for Dataverse schema and form authoring. |
 | **CE tool building - masterclass** | [Dynamics CE Delivery MCP](dynamics-ce-delivery-mcp-masterclass.md) | Extend the Schema MCP into a delivery toolbelt for Dynamics CE, Power Automate, Copilot Studio, and agent-flow configuration. Includes the merged agent-authoring walkthrough, a core coffee-roaster app, and advanced modules with separate prerequisites and verification. |
+| **CE delivery standards** | [Define Company and Project Specific Rules](define-company-and-project-specific-rules.md) | Add a reusable rules skill, dedicated unmanaged solution, publisher-prefix policy, and server-side validation. Start after the Schema MCP foundation; the masterclass is optional. |
 | **CE agentic app building** | [Outlook to Dynamics 365: Agentic Data Capture](outlook-d365-data-capture-exercise.md) | Build a coffee-roaster Outlook app using a read-only Copilot Studio agent, mailbox context, and guarded CRM saves. Includes setup, delivery MCP prompts, optional cases/Graph, and the data foundation for later agentic analysis. |
+| **CE browser testing** | [Test the Coffee Roaster Drop-down with Playwright](coffee-roaster-playwright-testing.md) | Create test cases and Playwright tests for Coffee Purchasing Profile choices, form placement, save/reopen persistence, independent MCP read-back, and safe restoration. |
 
 ## Track
 
